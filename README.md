@@ -10,10 +10,9 @@ Homebrew casks for my open-source projects.
 
 ```sh
 brew tap micheledg/tap
+brew trust micheledg/tap        # Homebrew 7 and later refuse untrusted taps
 brew install --cask openbuds
 ```
-
-or in one step: `brew install --cask micheledg/tap/openbuds`.
 
 In a Brewfile:
 
