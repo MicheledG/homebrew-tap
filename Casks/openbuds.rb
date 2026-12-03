@@ -26,9 +26,8 @@ cask "openbuds" do
   # The app is signed with a fixed self-signed certificate but not notarized.
   # Homebrew has verified the download against sha256 above, so skip the
   # Gatekeeper prompt for this personal tap (docs/install.md explains the tradeoff).
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/OpenBuds.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenBuds.app"]
   end
 
   caveats <<~EOS
