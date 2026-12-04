@@ -1,6 +1,6 @@
 cask "openbuds" do
-  version "0.8.0"
-  sha256 "2b65c0af9f86f3c5eb6620e65f3e096adbc3d908e16dba132282796957389265"
+  version "0.9.0"
+  sha256 "d62edc7eae6551fa0fb6316f0569a44026947e9d95ae58fdfc9122af1cccda14"
 
   url "https://github.com/MicheledG/OpenBuds/releases/download/macos-v#{version}/OpenBuds-macOS-#{version}.zip"
   name "OpenBuds"
