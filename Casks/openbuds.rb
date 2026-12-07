@@ -13,22 +13,28 @@ cask "openbuds" do
     strategy :github_releases
   end
 
+  # From 0.10.0 OpenBuds can update itself; `brew upgrade --greedy` still works.
+  auto_updates true
   depends_on macos: :sonoma
 
   app "OpenBuds.app"
+
+  # The app is signed with a fixed self-signed certificate but not notarized.
+  # Homebrew has verified the download against sha256 above, so skip the
+  # Gatekeeper prompt for this personal tap (docs/install.md explains the tradeoff).
+  # Then reopen the menu bar app, which `uninstall quit:` closed for the upgrade.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenBuds.app"]
+    run "/usr/bin/open", args: ["-g", "{{appdir}}/OpenBuds.app"]
+  end
+
+  uninstall quit: "io.github.micheledg.openbuds"
 
   zap trash: [
     "~/Library/Caches/io.github.micheledg.openbuds",
     "~/Library/Preferences/io.github.micheledg.openbuds.plist",
     "~/Library/Saved Application State/io.github.micheledg.openbuds.savedState",
   ]
-
-  # The app is signed with a fixed self-signed certificate but not notarized.
-  # Homebrew has verified the download against sha256 above, so skip the
-  # Gatekeeper prompt for this personal tap (docs/install.md explains the tradeoff).
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenBuds.app"]
-  end
 
   caveats <<~EOS
     OpenBuds is not notarized; this cask removes the quarantine flag after
