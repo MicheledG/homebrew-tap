@@ -22,13 +22,12 @@ cask "openbuds" do
   # The app is signed with a fixed self-signed certificate but not notarized.
   # Homebrew has verified the download against sha256 above, so skip the
   # Gatekeeper prompt for this personal tap (docs/install.md explains the tradeoff).
-  # Then reopen the menu bar app, which `uninstall quit:` closed for the upgrade.
+  # The cask neither quits nor reopens the app: Homebrew runs these steps in a
+  # sandbox where `open` cannot launch it, and a failed step reverts the
+  # upgrade. A running OpenBuds sees its bundle replaced and relaunches itself.
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenBuds.app"]
-    run "/usr/bin/open", args: ["-g", "{{appdir}}/OpenBuds.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OpenBuds.app"], must_succeed: false
   end
-
-  uninstall quit: "io.github.micheledg.openbuds"
 
   zap trash: [
     "~/Library/Caches/io.github.micheledg.openbuds",
